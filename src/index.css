@@ -1,0 +1,122 @@
+/* ============================================================
+   ROOT — CSS VARIABLES  (edit colors here)
+   ============================================================ */
+:root {
+  --pink-soft:    #f9c4d2;
+  --pink-mid:     #f2a0b8;
+  --pink-deep:    #e07090;
+  --cream:        #fff8f2;
+  --gold:         #e8c97e;
+  --gold-light:   #f5dfa0;
+  --purple-soft:  #e8d5f5;
+  --purple-mid:   #c9a0e0;
+  --white-glass:  rgba(255,255,255,0.25);
+  --white-glass2: rgba(255,255,255,0.55);
+  --shadow-soft:  0 8px 40px rgba(224,112,144,0.18);
+  --shadow-card:  0 16px 60px rgba(180,80,120,0.15);
+  --radius-xl:    40px;
+  --ease:         cubic-bezier(0.4,0,0.2,1);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-script:  'Dancing Script', cursive;
+  --font-body:    'Lato', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: #5a3a4a;
+}
+
+/* ---- shared ---- */
+.cta-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 36px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--pink-mid), var(--purple-mid));
+  color: #fff;
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(200,100,150,0.35);
+  transition: transform .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+.cta-btn:hover  { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 40px rgba(200,100,150,0.45); }
+.cta-btn:active { transform: scale(.97); }
+.cta-btn:disabled { opacity:.6; cursor:default; transform:none; }
+
+.glass-card {
+  background: var(--white-glass2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(255,255,255,0.6);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---- page shell ---- */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---- animations ---- */
+@keyframes fadeSlideDown {
+  from { opacity:0; transform:translateY(-22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes heartbeat {
+  0%,100% { transform:scale(1); }
+  50%     { transform:scale(1.22); }
+}
+@keyframes floatY {
+  0%,100% { transform:translateY(0) rotate(-4deg); }
+  50%     { transform:translateY(-12px) rotate(4deg); }
+}
+@keyframes twinkle {
+  0%,100% { opacity:.4; transform:scale(.8); }
+  50%     { opacity:1;  transform:scale(1.1); }
+}
+@keyframes floatUp {
+  0%   { opacity:0; transform:translateY(0) scale(.5); }
+  15%  { opacity:.8; }
+  85%  { opacity:.4; }
+  100% { opacity:0; transform:translateY(-110vh) scale(1.2) rotate(20deg); }
+}
+@keyframes sparklePop {
+  0%,100% { opacity:0; transform:scale(.4) rotate(0deg); }
+  40%     { opacity:1; transform:scale(1.2) rotate(15deg); }
+}
+@keyframes giftBounce {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50%     { transform:translateY(-12px) rotate(2deg); }
+}
+@keyframes polaroidIn {
+  from { opacity:0; transform:translateY(40px) rotate(var(--rot)) scale(.88); }
+  to   { opacity:1; transform:translateY(0)    rotate(var(--rot)) scale(1); }
+}
+@keyframes spinMusic {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(360deg); }
+}
